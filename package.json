@@ -1,0 +1,33 @@
+{
+  "name": "cocktail",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "node --watch backend/app.js",
+    "lint": "eslint . --fix"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.17",
+    "@vicons/fluent": "^0.13.0",
+    "axios": "^1.13.2",
+    "cheerio": "^1.1.2",
+    "cors": "^2.8.5",
+    "globals": "^16.5.0",
+    "naive-ui": "^2.43.1",
+    "tailwindcss": "^4.1.17",
+    "vue": "^3.5.22",
+    "vue-eslint-parser": "^10.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-vue": "^10.6.2",
+    "vite": "^7.1.7",
+    "vite-svg-loader": "^5.1.0"
+  }
+}

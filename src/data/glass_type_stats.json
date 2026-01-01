@@ -1,0 +1,19 @@
+{
+  "totalCocktails": 102,
+  "uniqueGlassTypes": 12,
+  "glassTypeStats": {
+    "Cocktail Glass": 45,
+    "Old Fashioned Glass": 23,
+    "Highball Glass": 15,
+    "Flute Glass": 5,
+    "Tiki Glass": 3,
+    "Champagne Glass": 2,
+    "Copo Glass": 2,
+    "Julep Cup": 2,
+    "Hurricane Glass": 2,
+    "Irish Coffee Mug": 1,
+    "Coppa Grande": 1,
+    "Wine Glass": 1
+  },
+  "generatedAt": "2025-12-07T21:18:57.847Z"
+}

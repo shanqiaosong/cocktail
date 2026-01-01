@@ -1,0 +1,18 @@
+body {
+    background: linear-gradient(
+            159deg, rgb(50 50 50 / 50%) 0%, rgb(17 17 17) 100%)
+}
+
+#app {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    overflow: auto;
+}
+
+/* 阻止垂直方向的下拉刷新（推荐） */
+html, body {
+     overscroll-behavior: none;
+}
