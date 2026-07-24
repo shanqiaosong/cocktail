@@ -1,70 +1,83 @@
+const path = require('node:path');
+
 const express = require('express');
-const mongoose = require('mongoose'),
-  app = express();
-const cors = require('cors');
+const mongoose = require('mongoose');
 
-app.use(cors());
-app.use(express.json());
+const app = express();
+const port = Number(process.env.PORT || 3000);
+const appBasePath = `/${String(process.env.APP_BASE_PATH || 'cocktail')
+  .replace(/^\/+|\/+$/g, '')}`;
+const apiBasePath = `${appBasePath}/api`;
+const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/cocktails';
 
-const mongoURI = 'mongodb://localhost:27017/cocktails';
-
-// 连接 MongoDB
-mongoose
-  .connect(mongoURI)
-  .catch((err) => console.error('MongoDB 连接失败:', err));
+app.disable('x-powered-by');
+app.use(express.json({ limit: '1mb' }));
 
 const Cocktail = mongoose.model(
-    'Cocktail',
-    new mongoose.Schema({
-      name: String,
-      category: String,
-      imageUrl: String,
-      views: Number,
-      ingredients: [{
-        quantity: mongoose.Schema.Types.Mixed,
-        unit: String,
-        ingredient: String,
-        original: String
-      }],
-      method: String,
-      garnish: String,
-      url: String
-    })
-  ),
+  'Cocktail',
+  new mongoose.Schema({
+    name: { type: String, required: true, unique: true, index: true },
+    category: String,
+    imageUrl: String,
+    views: Number,
+    ingredients: [{
+      quantity: mongoose.Schema.Types.Mixed,
+      unit: String,
+      ingredient: String,
+      original: String
+    }],
+    method: String,
+    garnish: String,
+    url: String,
+    glassType: String
+  })
+);
 
-  Ingredient = mongoose.model(
-    'Ingredient',
-    new mongoose.Schema({
-      name: String,
-      chinese_translation: String,
-      alcohol_content: Number,
-      type: String
-    })
-  );
+const Ingredient = mongoose.model(
+  'Ingredient',
+  new mongoose.Schema({
+    name: { type: String, required: true, unique: true, index: true },
+    chinese_translation: String,
+    alcohol_content: Number,
+    type: String
+  })
+);
 
-app.post('/addCocktail', async (req, res) => {
+const api = express.Router();
+
+api.get('/health', async (_req, res) => {
+  const [cocktails, ingredients] = await Promise.all([
+    Cocktail.countDocuments(),
+    Ingredient.countDocuments()
+  ]);
+
+  res.json({
+    status: 'ok',
+    database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+    cocktails,
+    ingredients
+  });
+});
+
+api.post('/addCocktail', async (req, res) => {
   try {
     if (!req.body.name) {
       res.status(400).send('请输入名称');
       return;
     }
-    // 用 name 找到鸡尾酒
-    const cocktail = await Cocktail.findOne({ name: req.body.name });
-    if (cocktail) {
-      Object.assign(cocktail, req.body);
-      await cocktail.save();
-      res.send('更新成功');
-      return;
-    }
-    const newCocktail = new Cocktail(req.body);
-    await newCocktail.save();
-    res.send('添加成功');
-  } catch (err) {
-    res.status(500).send(`添加失败: ${  err.message}`);
+
+    const cocktail = await Cocktail.findOneAndUpdate(
+      { name: req.body.name },
+      req.body,
+      { new: true, runValidators: true, upsert: true }
+    );
+    res.json(cocktail);
+  } catch (error) {
+    res.status(500).send(`保存失败: ${error.message}`);
   }
 });
 
-app.put('/updateCocktail/:id', async (req, res) => {
+api.put('/updateCocktail/:id', async (req, res) => {
   try {
     const cocktail = await Cocktail.findByIdAndUpdate(
       req.params.id,
@@ -78,12 +91,12 @@ app.put('/updateCocktail/:id', async (req, res) => {
     }
 
     res.json(cocktail);
-  } catch (err) {
-    res.status(500).send(`更新失败: ${  err.message}`);
+  } catch (error) {
+    res.status(500).send(`更新失败: ${error.message}`);
   }
 });
 
-app.get('/getCocktail/:id', async (req, res) => {
+api.get('/getCocktail/:id', async (req, res) => {
   try {
     const cocktail = await Cocktail.findById(req.params.id);
 
@@ -93,70 +106,106 @@ app.get('/getCocktail/:id', async (req, res) => {
     }
 
     res.json(cocktail);
-  } catch (err) {
-    res.status(500).send(`获取失败: ${  err.message}`);
+  } catch (error) {
+    res.status(500).send(`获取失败: ${error.message}`);
   }
 });
 
-app.get('/getCocktails', async (req, res) => {
+api.get('/getCocktails', async (_req, res) => {
   try {
-    const cocktails = await Cocktail.find();
-    res.json(cocktails);
-  } catch (err) {
-    res.status(500).send(`获取失败: ${  err.message}`);
+    res.json(await Cocktail.find().sort({ name: 1 }));
+  } catch (error) {
+    res.status(500).send(`获取失败: ${error.message}`);
   }
 });
 
-app.post('/deleteCocktail', async (req, res) => {
+api.post('/deleteCocktail', async (req, res) => {
   try {
     if (!req.body.name) {
       res.status(400).send('请输入名称');
       return;
     }
-    const cocktail = await Cocktail.findOne({ name: req.body.name });
-    if (!cocktail) {
+
+    const result = await Cocktail.deleteOne({ name: req.body.name });
+    if (!result.deletedCount) {
       res.status(404).send('鸡尾酒不存在');
       return;
     }
-    await cocktail.deleteOne();
+
     res.send('删除成功');
-  } catch (err) {
-    res.status(500).send(`删除失败: ${  err.message}`);
+  } catch (error) {
+    res.status(500).send(`删除失败: ${error.message}`);
   }
 });
 
-app.get('/getIngredients', async (req, res) => {
+api.get('/getIngredients', async (_req, res) => {
   try {
-    const ingredients = await Ingredient.find();
-    res.json(ingredients);
-  } catch (err) {
-    res.status(500).send(`获取失败: ${  err.message}`);
+    res.json(await Ingredient.find().sort({ name: 1 }));
+  } catch (error) {
+    res.status(500).send(`获取失败: ${error.message}`);
   }
 });
 
-app.post('/addIngredient', async (req, res) => {
+api.post('/addIngredient', async (req, res) => {
   try {
     if (!req.body.name) {
       res.status(400).send('请输入名称');
       return;
     }
-    const ingredient = await Ingredient.findOne({ name: req.body.name });
-    if (ingredient) {
-      Object.assign(ingredient, req.body);
-      await ingredient.save();
-      res.send('更新成功');
-      return;
-    }
-    const newIngredient = new Ingredient(req.body);
-    await newIngredient.save();
-    res.send('添加成功');
-  } catch (err) {
-    res.status(500).send(`添加失败: ${  err.message}`);
+
+    const ingredient = await Ingredient.findOneAndUpdate(
+      { name: req.body.name },
+      req.body,
+      { new: true, runValidators: true, upsert: true }
+    );
+    res.json(ingredient);
+  } catch (error) {
+    res.status(500).send(`保存失败: ${error.message}`);
   }
 });
 
-// 启动服务
-const port = 3000;
-app.listen(port, () => {
-  console.log(`服务运行在 http://localhost:${port}`);
+app.use(apiBasePath, api);
+
+if (process.env.NODE_ENV !== 'production') {
+  app.use(api);
+}
+
+const distPath = path.resolve(__dirname, '..', 'dist');
+app.use(appBasePath, express.static(distPath));
+app.use((req, res, next) => {
+  if (
+    req.method === 'GET' &&
+    !req.path.startsWith(`${apiBasePath}/`) &&
+    (req.path === appBasePath || req.path.startsWith(`${appBasePath}/`))
+  ) {
+    res.sendFile(path.join(distPath, 'index.html'));
+    return;
+  }
+  next();
+});
+
+let server;
+
+async function start() {
+  await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 10000 });
+  server = app.listen(port, '127.0.0.1', () => {
+    console.log(`Cocktail service listening on http://127.0.0.1:${port}${appBasePath}/`);
+  });
+}
+
+async function shutdown(signal) {
+  console.log(`Received ${signal}; shutting down`);
+  if (server) {
+    await new Promise((resolve) => server.close(resolve));
+  }
+  await mongoose.disconnect();
+  process.exit(0);
+}
+
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+
+start().catch((error) => {
+  console.error('Cocktail service failed to start:', error);
+  process.exit(1);
 });

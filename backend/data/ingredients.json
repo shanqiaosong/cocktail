@@ -1,0 +1,704 @@
+[
+  {
+    "name": "lemon juice",
+    "chinese_translation": "柠檬汁",
+    "alcohol_content": null,
+    "type": "果汁"
+  },
+  {
+    "name": "gin",
+    "chinese_translation": "金酒",
+    "alcohol_content": 40,
+    "type": "基酒"
+  },
+  {
+    "name": "lime juice",
+    "chinese_translation": "青柠汁",
+    "alcohol_content": null,
+    "type": "果汁"
+  },
+  {
+    "name": "simple syrup",
+    "chinese_translation": "简易糖浆",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "angostura bitters",
+    "chinese_translation": "安高天娜苦精",
+    "alcohol_content": 45,
+    "type": "苦精"
+  },
+  {
+    "name": "vodka",
+    "chinese_translation": "伏特加",
+    "alcohol_content": 40,
+    "type": "基酒"
+  },
+  {
+    "name": "sweet red vermouth",
+    "chinese_translation": "红味美思（甜型）",
+    "alcohol_content": 16,
+    "type": "利口酒"
+  },
+  {
+    "name": "maraschino luxardo",
+    "chinese_translation": "路萨朵",
+    "alcohol_content": 24,
+    "type": "利口酒"
+  },
+  {
+    "name": "cointreau",
+    "chinese_translation": "君度",
+    "alcohol_content": 40,
+    "type": "利口酒"
+  },
+  {
+    "name": "cognac",
+    "chinese_translation": "干邑白兰地",
+    "alcohol_content": 40,
+    "type": "基酒"
+  },
+  {
+    "name": "white rum",
+    "chinese_translation": "白朗姆酒",
+    "alcohol_content": 38,
+    "type": "基酒"
+  },
+  {
+    "name": "dark rum",
+    "chinese_translation": "黑朗姆酒",
+    "alcohol_content": 42,
+    "type": "基酒"
+  },
+  {
+    "name": "orange juice",
+    "chinese_translation": "橙汁",
+    "alcohol_content": null,
+    "type": "果汁"
+  },
+  {
+    "name": "champagne",
+    "chinese_translation": "香槟",
+    "alcohol_content": 12,
+    "type": "利口酒"
+  },
+  {
+    "name": "pineapple juice",
+    "chinese_translation": "菠萝汁",
+    "alcohol_content": null,
+    "type": "果汁"
+  },
+  {
+    "name": "egg white",
+    "chinese_translation": "蛋清",
+    "alcohol_content": null,
+    "type": "其他"
+  },
+  {
+    "name": "honey syrup",
+    "chinese_translation": "蜂蜜糖浆",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "bitter campari",
+    "chinese_translation": "金巴利苦酒",
+    "alcohol_content": 25,
+    "type": "利口酒"
+  },
+  {
+    "name": "soda water",
+    "chinese_translation": "苏打水",
+    "alcohol_content": null,
+    "type": "苏打水"
+  },
+  {
+    "name": "bourbon",
+    "chinese_translation": "波旁威士忌",
+    "alcohol_content": 40,
+    "type": "基酒"
+  },
+  {
+    "name": "absinthe",
+    "chinese_translation": "苦艾酒",
+    "alcohol_content": 60,
+    "type": "利口酒"
+  },
+  {
+    "name": "gold rum",
+    "chinese_translation": "金朗姆酒",
+    "alcohol_content": 39,
+    "type": "基酒"
+  },
+  {
+    "name": "tequila",
+    "chinese_translation": "龙舌兰酒",
+    "alcohol_content": 40,
+    "type": "基酒"
+  },
+  {
+    "name": "grenadine syrup",
+    "chinese_translation": "石榴糖浆",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "cream",
+    "chinese_translation": "奶油",
+    "alcohol_content": null,
+    "type": "奶油"
+  },
+  {
+    "name": "falernum",
+    "chinese_translation": "法勒南糖浆",
+    "alcohol_content": 12,
+    "type": "糖浆"
+  },
+  {
+    "name": "sugar",
+    "chinese_translation": "白砂糖",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "rye whiskey",
+    "chinese_translation": "黑麦威士忌",
+    "alcohol_content": 40,
+    "type": "基酒"
+  },
+  {
+    "name": "brandy",
+    "chinese_translation": "白兰地",
+    "alcohol_content": 40,
+    "type": "基酒"
+  },
+  {
+    "name": "water",
+    "chinese_translation": "水",
+    "alcohol_content": null,
+    "type": "其他"
+  },
+  {
+    "name": "dry vermouth",
+    "chinese_translation": "干味美思",
+    "alcohol_content": 16,
+    "type": "利口酒"
+  },
+  {
+    "name": "orange bitters",
+    "chinese_translation": "橙子苦精",
+    "alcohol_content": 40,
+    "type": "苦精"
+  },
+  {
+    "name": "sugar cube",
+    "chinese_translation": "方糖",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "green chartreuse",
+    "chinese_translation": "绿查特酒",
+    "alcohol_content": 55,
+    "type": "利口酒"
+  },
+  {
+    "name": "cranberry juice",
+    "chinese_translation": "蔓越莓汁",
+    "alcohol_content": null,
+    "type": "果汁"
+  },
+  {
+    "name": "cola",
+    "chinese_translation": "可乐",
+    "alcohol_content": null,
+    "type": "苏打水"
+  },
+  {
+    "name": "ginger beer",
+    "chinese_translation": "姜汁啤酒",
+    "alcohol_content": 1,
+    "type": "苏打水"
+  },
+  {
+    "name": "mint leaves",
+    "chinese_translation": "薄荷叶",
+    "alcohol_content": null,
+    "type": "植物"
+  },
+  {
+    "name": "aperol",
+    "chinese_translation": "阿佩罗开胃酒",
+    "alcohol_content": 11,
+    "type": "利口酒"
+  },
+  {
+    "name": "scotch whisky",
+    "chinese_translation": "苏格兰威士忌",
+    "alcohol_content": 40,
+    "type": "基酒"
+  },
+  {
+    "name": "apricot brandy",
+    "chinese_translation": "杏味白兰地",
+    "alcohol_content": 32,
+    "type": "利口酒"
+  },
+  {
+    "name": "coffee liqueur",
+    "chinese_translation": "咖啡利口酒",
+    "alcohol_content": 22,
+    "type": "利口酒"
+  },
+  {
+    "name": "lime wedge",
+    "chinese_translation": "青柠角",
+    "alcohol_content": null,
+    "type": "水果"
+  },
+  {
+    "name": "grand marnier",
+    "chinese_translation": "柑曼怡橙酒",
+    "alcohol_content": 40,
+    "type": "利口酒"
+  },
+  {
+    "name": "lillet blanc",
+    "chinese_translation": "里莱白开胃酒",
+    "alcohol_content": 17,
+    "type": "利口酒"
+  },
+  {
+    "name": "fernet",
+    "chinese_translation": "菲奈特・布兰卡",
+    "alcohol_content": 42,
+    "type": "利口酒"
+  },
+  {
+    "name": "grapefruit juice",
+    "chinese_translation": "西柚汁",
+    "alcohol_content": null,
+    "type": "果汁"
+  },
+  {
+    "name": "passion fruit puree",
+    "chinese_translation": "百香果泥",
+    "alcohol_content": null,
+    "type": "果泥"
+  },
+  {
+    "name": "ginger",
+    "chinese_translation": "生姜",
+    "alcohol_content": null,
+    "type": "植物"
+  },
+  {
+    "name": "mezcal",
+    "chinese_translation": "梅斯卡尔酒",
+    "alcohol_content": 40,
+    "type": "基酒"
+  },
+  {
+    "name": "irish whiskey",
+    "chinese_translation": "爱尔兰威士忌",
+    "alcohol_content": 40,
+    "type": "基酒"
+  },
+  {
+    "name": "dry white wine",
+    "chinese_translation": "干白葡萄酒",
+    "alcohol_content": 12,
+    "type": "利口酒"
+  },
+  {
+    "name": "creme de cassis",
+    "chinese_translation": "黑加仑利口酒",
+    "alcohol_content": 18,
+    "type": "利口酒"
+  },
+  {
+    "name": "orgeat syrup",
+    "chinese_translation": "杏仁糖浆",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "mint sprigs",
+    "chinese_translation": "薄荷枝",
+    "alcohol_content": null,
+    "type": "植物"
+  },
+  {
+    "name": "pisco",
+    "chinese_translation": "皮斯科酒",
+    "alcohol_content": 40,
+    "type": "基酒"
+  },
+  {
+    "name": "vanilla vodka",
+    "chinese_translation": "香草伏特加",
+    "alcohol_content": 40,
+    "type": "基酒"
+  },
+  {
+    "name": "cherry brandy",
+    "chinese_translation": "樱桃白兰地",
+    "alcohol_content": 32,
+    "type": "利口酒"
+  },
+  {
+    "name": "peychaud’s bitters",
+    "chinese_translation": "佩肖苦精",
+    "alcohol_content": 35,
+    "type": "苦精"
+  },
+  {
+    "name": "sherry",
+    "chinese_translation": "雪利酒",
+    "alcohol_content": 18,
+    "type": "利口酒"
+  },
+  {
+    "name": "benedictine",
+    "chinese_translation": "本笃会利口酒",
+    "alcohol_content": 40,
+    "type": "利口酒"
+  },
+  {
+    "name": "crème de cacao (brown)",
+    "chinese_translation": "棕可可利口酒",
+    "alcohol_content": 22,
+    "type": "利口酒"
+  },
+  {
+    "name": "calvados",
+    "chinese_translation": "卡尔瓦多斯苹果白兰地",
+    "alcohol_content": 40,
+    "type": "基酒"
+  },
+  {
+    "name": "crème de violette",
+    "chinese_translation": "紫罗兰利口酒",
+    "alcohol_content": 20,
+    "type": "利口酒"
+  },
+  {
+    "name": "white peach puree",
+    "chinese_translation": "白桃泥",
+    "alcohol_content": null,
+    "type": "果泥"
+  },
+  {
+    "name": "tomato juice",
+    "chinese_translation": "番茄汁",
+    "alcohol_content": null,
+    "type": "果汁"
+  },
+  {
+    "name": "worcestershire sauce",
+    "chinese_translation": "伍斯特酱",
+    "alcohol_content": 0,
+    "type": "调味料"
+  },
+  {
+    "name": "tabasco",
+    "chinese_translation": "塔巴斯科辣椒酱",
+    "alcohol_content": null,
+    "type": "调味料"
+  },
+  {
+    "name": "celery salt",
+    "chinese_translation": "芹菜盐",
+    "alcohol_content": null,
+    "type": "调味料"
+  },
+  {
+    "name": "pepper",
+    "chinese_translation": "胡椒",
+    "alcohol_content": null,
+    "type": "调味料"
+  },
+  {
+    "name": "crème de mûre",
+    "chinese_translation": "黑醋栗利口酒",
+    "alcohol_content": 20,
+    "type": "利口酒"
+  },
+  {
+    "name": "curacao",
+    "chinese_translation": "库拉索橙酒",
+    "alcohol_content": 30,
+    "type": "利口酒"
+  },
+  {
+    "name": "cachaça",
+    "chinese_translation": "卡莎萨朗姆酒",
+    "alcohol_content": 43,
+    "type": "基酒"
+  },
+  {
+    "name": "honey",
+    "chinese_translation": "蜂蜜",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "raspberry syrup",
+    "chinese_translation": "覆盆子糖浆",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "vodka citron",
+    "chinese_translation": "柠檬味伏特加",
+    "alcohol_content": 40,
+    "type": "基酒"
+  },
+  {
+    "name": "passion fruit syrup",
+    "chinese_translation": "百香果糖浆",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "strong espresso",
+    "chinese_translation": "特浓咖啡",
+    "alcohol_content": null,
+    "type": "其他"
+  },
+  {
+    "name": "amaretto",
+    "chinese_translation": "阿玛雷托利口酒",
+    "alcohol_content": 21,
+    "type": "利口酒"
+  },
+  {
+    "name": "raspberry liqueur",
+    "chinese_translation": "覆盆子利口酒",
+    "alcohol_content": 22,
+    "type": "利口酒"
+  },
+  {
+    "name": "italian basil leaves",
+    "chinese_translation": "意大利罗勒叶",
+    "alcohol_content": null,
+    "type": "植物"
+  },
+  {
+    "name": "crème de cacao (white)",
+    "chinese_translation": "白可可利口酒",
+    "alcohol_content": 22,
+    "type": "利口酒"
+  },
+  {
+    "name": "crème de menthe (green)",
+    "chinese_translation": "绿薄荷利口酒",
+    "alcohol_content": 20,
+    "type": "利口酒"
+  },
+  {
+    "name": "ginger ale",
+    "chinese_translation": "姜汁汽水",
+    "alcohol_content": null,
+    "type": "苏打水"
+  },
+  {
+    "name": "licor amaretto",
+    "chinese_translation": "阿玛雷托利口酒",
+    "alcohol_content": 21,
+    "type": "利口酒"
+  },
+  {
+    "name": "licor frangelico",
+    "chinese_translation": "榛子利口酒",
+    "alcohol_content": 20,
+    "type": "利口酒"
+  },
+  {
+    "name": "overproof white rum",
+    "chinese_translation": "高酒精度白朗姆酒",
+    "alcohol_content": 65,
+    "type": "基酒"
+  },
+  {
+    "name": "hot coffee",
+    "chinese_translation": "热咖啡",
+    "alcohol_content": null,
+    "type": "其他"
+  },
+  {
+    "name": "demerara simple syrup",
+    "chinese_translation": "德梅拉拉简易糖浆",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "peach brandy",
+    "chinese_translation": "桃味白兰地",
+    "alcohol_content": 32,
+    "type": "利口酒"
+  },
+  {
+    "name": "pineapple chunk",
+    "chinese_translation": "菠萝块",
+    "alcohol_content": null,
+    "type": "水果"
+  },
+  {
+    "name": "yellow chartreuse",
+    "chinese_translation": "黄查特酒",
+    "alcohol_content": 40,
+    "type": "利口酒"
+  },
+  {
+    "name": "red wine",
+    "chinese_translation": "红葡萄酒",
+    "alcohol_content": 13,
+    "type": "利口酒"
+  },
+  {
+    "name": "salt",
+    "chinese_translation": "盐",
+    "alcohol_content": null,
+    "type": "调味料"
+  },
+  {
+    "name": "pink grapefruit soda",
+    "chinese_translation": "粉红西柚苏打水",
+    "alcohol_content": null,
+    "type": "苏打水"
+  },
+  {
+    "name": "amaro nonino",
+    "chinese_translation": "诺尼诺苦酒",
+    "alcohol_content": 30,
+    "type": "利口酒"
+  },
+  {
+    "name": "coconut cream",
+    "chinese_translation": "椰浆",
+    "alcohol_content": null,
+    "type": "奶油"
+  },
+  {
+    "name": "cloves",
+    "chinese_translation": "丁香",
+    "alcohol_content": null,
+    "type": "植物"
+  },
+  {
+    "name": "passion fruit liqueur",
+    "chinese_translation": "百香果利口酒",
+    "alcohol_content": 22,
+    "type": "利口酒"
+  },
+  {
+    "name": "vanilla sugar",
+    "chinese_translation": "香草糖",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "red tawny port wine",
+    "chinese_translation": "茶色波特酒",
+    "alcohol_content": 20,
+    "type": "利口酒"
+  },
+  {
+    "name": "egg yolk",
+    "chinese_translation": "蛋黄",
+    "alcohol_content": null,
+    "type": "其他"
+  },
+  {
+    "name": "orange flower water",
+    "chinese_translation": "橙花水",
+    "alcohol_content": null,
+    "type": "调味料"
+  },
+  {
+    "name": "vanilla extract",
+    "chinese_translation": "香草精",
+    "alcohol_content": 35,
+    "type": "调味料"
+  },
+  {
+    "name": "drambuie",
+    "chinese_translation": "杜林标利口酒",
+    "alcohol_content": 40,
+    "type": "利口酒"
+  },
+  {
+    "name": "peach schnapps",
+    "chinese_translation": "桃味蒸馏酒",
+    "alcohol_content": 18,
+    "type": "利口酒"
+  },
+  {
+    "name": "orange wheel",
+    "chinese_translation": "橙片",
+    "alcohol_content": null,
+    "type": "水果"
+  },
+  {
+    "name": "lemon wheel",
+    "chinese_translation": "柠檬片",
+    "alcohol_content": null,
+    "type": "水果"
+  },
+  {
+    "name": "elderflower cordial",
+    "chinese_translation": "接骨木花糖浆",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "thin slices red chili pepper",
+    "chinese_translation": "红辣椒薄片",
+    "alcohol_content": null,
+    "type": "调味料"
+  },
+  {
+    "name": "white crème de menthe",
+    "chinese_translation": "白薄荷利口酒",
+    "alcohol_content": 20,
+    "type": "利口酒"
+  },
+  {
+    "name": "allspice saint elizabeth",
+    "chinese_translation": "圣伊丽莎白多香果苦精",
+    "alcohol_content": 43,
+    "type": "苦精"
+  },
+  {
+    "name": "agave nectar",
+    "chinese_translation": "龙舌兰蜜",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "white smooth grappa",
+    "chinese_translation": "白顺滑格拉巴酒",
+    "alcohol_content": 42,
+    "type": "基酒"
+  },
+  {
+    "name": "chamomile cordial",
+    "chinese_translation": "洋甘菊糖浆",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "donn’s mix",
+    "chinese_translation": "唐恩混合糖浆",
+    "alcohol_content": null,
+    "type": "糖浆"
+  },
+  {
+    "name": "pernod",
+    "chinese_translation": "培诺茴香酒",
+    "alcohol_content": 40,
+    "type": "利口酒"
+  }
+]

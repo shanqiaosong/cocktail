@@ -4,6 +4,7 @@ import svgLoader from 'vite-svg-loader';
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/cocktail/',
   plugins: [
     vue(),
     svgLoader({
@@ -22,6 +23,11 @@ export default defineConfig({
           },
         ],
       },
-    })
+    }),
   ],
+  server: {
+    proxy: {
+      '/cocktail/api': 'http://127.0.0.1:3000',
+    },
+  },
 });

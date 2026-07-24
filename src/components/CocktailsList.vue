@@ -25,23 +25,14 @@ const isHeaderCollapsed = ref(false);
 const dialog = useDialog();
 const message = useMessage();
 
-// 获取API基础URL
-const getApiBaseUrl = () => {
-  const origin = window.location.origin;
-  // 如果当前端口不是3000，则使用3000端口
-  const url = new URL(origin);
-  if (url.port !== '3000') {
-    url.port = '3000';
-  }
-  return url.toString().slice(0, -1);
-};
+const apiBaseUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api`;
 
 // 从API获取数据
 const fetchData = async () => {
   try {
     const [cocktailsResponse, ingredientsResponse] = await Promise.all([
-      fetch(`${getApiBaseUrl()}/getCocktails`),
-      fetch(`${getApiBaseUrl()}/getIngredients`)
+      fetch(`${apiBaseUrl}/getCocktails`),
+      fetch(`${apiBaseUrl}/getIngredients`)
     ]);
 
     const cocktailsData = await cocktailsResponse.json();
@@ -237,7 +228,7 @@ const openCreateMode = () => {
 
 const saveCocktail = async (cocktailData) => {
   try {
-    const response = await fetch(`${getApiBaseUrl()}/addCocktail`, {
+    const response = await fetch(`${apiBaseUrl}/addCocktail`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -265,7 +256,7 @@ const deleteCocktail = async (cocktail) => {
     negativeText: '取消',
     onPositiveClick: async () => {
       try {
-        const response = await fetch(`${getApiBaseUrl()}/deleteCocktail`, {
+        const response = await fetch(`${apiBaseUrl}/deleteCocktail`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

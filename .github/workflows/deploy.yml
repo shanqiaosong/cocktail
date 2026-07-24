@@ -1,0 +1,102 @@
+name: Deploy cocktail
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cocktail-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build application
+        run: npm run build
+
+      - name: Package release
+        run: |
+          tar -czf cocktail-release.tgz \
+            dist \
+            backend/app.js \
+            backend/syncDatabase.js \
+            backend/data \
+            backend/package.json \
+            package.json \
+            package-lock.json \
+            ecosystem.config.cjs
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Upload release
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          scp \
+            -i ~/.ssh/deploy_key \
+            -P "${DEPLOY_PORT:-22}" \
+            cocktail-release.tgz \
+            "$DEPLOY_USER@$DEPLOY_HOST:/tmp/cocktail-release.tgz"
+
+      - name: Activate release
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          ssh \
+            -i ~/.ssh/deploy_key \
+            -p "${DEPLOY_PORT:-22}" \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            'set -eu
+             export PATH="$HOME/.local/bin:$PATH"
+             install -d "$HOME/apps/cocktail"
+             tar -xzf /tmp/cocktail-release.tgz -C "$HOME/apps/cocktail"
+             rm -f /tmp/cocktail-release.tgz
+             cd "$HOME/apps/cocktail"
+             npm ci --omit=dev
+             npm run sync-db
+             pm2 delete app >/dev/null 2>&1 || true
+             pm2 startOrReload ecosystem.config.cjs --update-env
+             pm2 save
+             curl --fail --silent --show-error --retry 5 --retry-delay 2 \
+               --retry-connrefused \
+               http://127.0.0.1:8089/cocktail/api/health >/dev/null'
+
+      - name: Verify public URL
+        run: |
+          curl --fail --silent --show-error --retry 5 --retry-delay 3 \
+            https://eddieshan.com/cocktail/api/health >/dev/null
+          curl --fail --silent --show-error --retry 5 --retry-delay 3 \
+            https://eddieshan.com/cocktail/ >/dev/null
