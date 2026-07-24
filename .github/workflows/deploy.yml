@@ -29,7 +29,11 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          npm ci
+          ROLLUP_VERSION=$(node -p "require('rollup/package.json').version")
+          npm install --no-save --ignore-scripts \
+            "@rollup/rollup-linux-x64-gnu@$ROLLUP_VERSION"
 
       - name: Build application
         run: npm run build
